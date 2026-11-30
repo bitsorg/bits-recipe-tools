@@ -3,14 +3,16 @@
 # The build pipeline lives in BitsRecipe; override Configure() for extra flags:
 #
 #   function Configure() {
-#     [ -f autogen.sh ] && ./autogen.sh
 #     ./configure --prefix="$INSTALLROOT" --enable-foo
 #   }
 
 . ${BITS_RECIPE_TOOLS_ROOT}/BitsRecipe
 
 function Configure() {
-  [ -f autogen.sh ] && ./autogen.sh
+  # Generate configure only when it is missing. A project that ships one
+  # often has an autogen.sh that refuses to run (libpng: "DO NOT RUN THIS
+  # SCRIPT"), and the tree bits rsyncs has no .git for it to recognise.
+  if [ ! -f configure ] && [ -f autogen.sh ]; then ./autogen.sh; fi
   ./configure --prefix="$INSTALLROOT"
 }
 
