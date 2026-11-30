@@ -110,7 +110,6 @@ function Clean() {
 
 
 function Run() {
-  local rc=0
   SetBuildEnv
   # Lay out the per-build tree as siblings under the package work dir:
   #   src/    the private source copy (cwd; in-source-tool recipes run here)
@@ -127,9 +126,8 @@ function Run() {
   BITS_CMAKE_BUILD="$PWD/build"
   cd src
   case $1 in
-    Prepare) Prepare ;;
-    Build)   _Configure && _Make && _UnitTest && MakeInstall && MakeModule && PostInstall && Clean ;;
-    *)       Prepare && _Configure && _Make && _UnitTest && MakeInstall && MakeModule && PostInstall && Clean ;;
-  esac || rc=$?
-  return $rc
+    Prepare) RunPhases Prepare ;;
+    Build)   RunPhases _Configure _Make _UnitTest MakeInstall MakeModule PostInstall Clean ;;
+    *)       RunPhases Prepare _Configure _Make _UnitTest MakeInstall MakeModule PostInstall Clean ;;
+  esac
 }

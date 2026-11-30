@@ -9,6 +9,7 @@
 
 . ${BITS_RECIPE_TOOLS_ROOT}/ModuleRecipe   # MakeModule
 . ${BITS_RECIPE_TOOLS_ROOT}/TestRecipe     # _UnitTest
+. ${BITS_RECIPE_TOOLS_ROOT}/BitsPhases     # RunPhases
 
 # Overridable phase defaults
 function Prepare()     { rsync -av --delete --exclude '**/.git' --delete-excluded "${SOURCEDIR}"/ ./; }
@@ -24,11 +25,9 @@ function _Configure() { Configure; }
 function _Make()      { Make; }
 
 function Run() {
-  local rc=0
   case $1 in
-    Prepare) Prepare ;;
-    Build)   _Configure && _Make && _UnitTest && MakeInstall && MakeModule && PostInstall && Clean ;;
-    *)       Prepare && _Configure && _Make && _UnitTest && MakeInstall && MakeModule && PostInstall && Clean ;;
-  esac || rc=$?
-  return $rc
+    Prepare) RunPhases Prepare ;;
+    Build)   RunPhases _Configure _Make _UnitTest MakeInstall MakeModule PostInstall Clean ;;
+    *)       RunPhases Prepare _Configure _Make _UnitTest MakeInstall MakeModule PostInstall Clean ;;
+  esac
 }

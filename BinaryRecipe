@@ -40,13 +40,12 @@ function Clean() { true; }
 
 . ${BITS_RECIPE_TOOLS_ROOT}/ModuleRecipe
 . ${BITS_RECIPE_TOOLS_ROOT}/PreloadRecipe
+. ${BITS_RECIPE_TOOLS_ROOT}/BitsPhases
 
 function Run() {
-  local rc=0
   case $1 in
-    Prepare) Prepare ;;
-    Build)   MakeInstall && MakeModule && PostInstall && Preload && Clean ;;
-    *)       Prepare && MakeInstall && MakeModule && PostInstall && Preload && Clean ;;
-  esac || rc=$?
-  return $rc
+    Prepare) RunPhases Prepare ;;
+    Build)   RunPhases MakeInstall MakeModule PostInstall Preload Clean ;;
+    *)       RunPhases Prepare MakeInstall MakeModule PostInstall Preload Clean ;;
+  esac
 }

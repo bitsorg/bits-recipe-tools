@@ -94,7 +94,7 @@ cvmfs_preload() {
         | grep "^${INSTALLROOT}/" \
         | sed "s|^${INSTALLROOT}/||" \
         | sort -u \
-        > "${paths_file}"
+        > "${paths_file}" || true      # nothing captured: grep fails, and pipefail with it
 
     local count
     count=$(wc -l < "${paths_file}")

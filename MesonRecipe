@@ -18,7 +18,7 @@ MESON_BUILDDIR="${MESON_BUILDDIR:-_build}"
 function _meson_fixenv() {
   if [ -n "${MESON_ROOT}" ]; then
     local _pyver
-    _pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)
+    _pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null) || true
     export PYTHONPATH="${MESON_ROOT}/lib/python${_pyver}/site-packages${PYTHONPATH:+:${PYTHONPATH}}"
   fi
 }

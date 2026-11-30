@@ -1,10 +1,10 @@
 . ${BITS_RECIPE_TOOLS_ROOT}/ModuleRecipe
+. ${BITS_RECIPE_TOOLS_ROOT}/BitsPhases
 
 MODULE_OPTIONS="--bin --lib"
 
 function Run() {
-    MakeModule && return
-    exit 1
+    RunPhases MakeModule
 }
 
 

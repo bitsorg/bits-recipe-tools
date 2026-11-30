@@ -1,0 +1,12 @@
+# BitsPhases — run a recipe's phases (bits-recipe-tools), sourced by every Run().
+#
+# RunPhases P...: each phase in turn, as a plain command, so the build's `set -e`
+# stops it at the first failing command inside a phase (chained with && it was
+# off there, and a phase returned only its last command's status).
+function RunPhases() {
+  local p rc
+  for p in "$@"; do
+    "$p"; rc=$?
+    [ "$rc" -eq 0 ] || return "$rc"
+  done
+}

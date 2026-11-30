@@ -107,12 +107,11 @@ function Build() {
 }
 
 . ${BITS_RECIPE_TOOLS_ROOT}/ModuleRecipe
+. ${BITS_RECIPE_TOOLS_ROOT}/BitsPhases
 
 function Run() {
-  local rc=0
   case $1 in
-    Prepare) true ;;                 # nothing to fetch/prepare
-    *)       Build && MakeModule ;;  # symlink the Homebrew tree + emit modulefile
-  esac || rc=$?
-  return $rc
+    Prepare) true ;;                          # nothing to fetch/prepare
+    *)       RunPhases Build MakeModule ;;    # symlink the Homebrew tree + emit modulefile
+  esac
 }
