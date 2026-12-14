@@ -1,8 +1,8 @@
 # TestRecipe — the test step (bits-recipe-tools), sourced by BitsRecipe and PythonRecipe.
 #
 # Without BITS_RUN_TESTS, _UnitTest runs UnitTest() as before: a failure fails the
-# build. bits sets BITS_RUN_TESTS (and BITS_TEST_RUN_ID) for the top package of a
-# `bits build --run-tests`: UnitTest() then runs with BITS_TEST_RESULTS set, its
+# build. bits sets BITS_RUN_TESTS (and BITS_TEST_RUN_ID) for every package a
+# `bits build --run-tests` builds: UnitTest() then runs with BITS_TEST_RESULTS set, its
 # output goes to $WORK_DIR/TESTS/$PKGNAME/test.log, its exit code and the run id to
 # result.json, and a failure never stops the build.
 

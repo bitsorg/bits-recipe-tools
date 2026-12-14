@@ -154,7 +154,7 @@ The comment block at the top of each file is its full description.
 ## Tests
 
 A recipe's `UnitTest` normally does nothing. When a build is started with
-`bits build --run-tests`, bits sets `BITS_RUN_TESTS` for the top package. `UnitTest`
+`bits build --run-tests`, bits sets `BITS_RUN_TESTS` for every package it builds. `UnitTest`
 then runs with `BITS_TEST_RESULTS` pointing at a directory for its results; its output
 goes to `$WORK_DIR/TESTS/<package>/test.log`, and a failure is recorded, not fatal.
 `CMakeRecipe` runs `ctest` in that case and writes a JUnit file.
