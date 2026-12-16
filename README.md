@@ -159,6 +159,11 @@ then runs with `BITS_TEST_RESULTS` pointing at a directory for its results; its 
 goes to `$WORK_DIR/TESTS/<package>/test.log`, and a failure is recorded, not fatal.
 `CMakeRecipe` runs `ctest` in that case and writes a JUnit file.
 
+The tests also get the `ROOT_INCLUDE_PATH` entries that the dependencies' modulefiles add
+(`--root-inc`, or a recipe's own `prepend-path ROOT_INCLUDE_PATH $PKG_ROOT/<dir>`) and the
+build environment lacks. They come after the build environment's own entries, so ROOT finds
+the headers `bits enter` would give it.
+
 ## Changing bits-recipe-tools
 
 Recipes get these files through the `bits-recipe-tools` package, whose recipe (in
