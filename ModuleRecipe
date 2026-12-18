@@ -110,6 +110,11 @@ if [ X$HAS_LIB = Xtrue ]; then
       emit_guarded_prepend LD_LIBRARY_PATH lib64
       ;;
   esac
+  # Gaudi v41 installs .components/.confdb2 under lib/gaudi-plugins, which
+  # GaudiConfig2 scans via GAUDI_PLUGIN_PATH directly; add this package's dir
+  # so downstream Configurables resolve (e.g. k4FWCore Reader/Writer/IOSvc).
+  emit_guarded_prepend GAUDI_PLUGIN_PATH lib/gaudi-plugins
+  emit_guarded_prepend GAUDI_PLUGIN_PATH lib64/gaudi-plugins
 fi
 PKGNAME_UPPER=$(echo "${PKGNAME}" | tr '[:lower:]-' '[:upper:]_')
 if [ X$HAS_INC = Xtrue ]; then
