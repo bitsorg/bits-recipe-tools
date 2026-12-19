@@ -88,13 +88,18 @@ function Make() {
   cmake --build "$BITS_CMAKE_BUILD" -- ${CMAKE_OPTIONS} ${JOBS:+-j$JOBS}
 }
 
-function UnitTest() {
-  # Only when bits asks for tests (TestRecipe); the JUnit file feeds its summary.
+function RunCTest() {
+  # The package's upstream ctest suite. A recipe opts in with UnitTest() { RunCTest; };
+  # runs only when bits asks for tests. The JUnit file feeds TestRecipe's summary.
   [ -n "${BITS_RUN_TESTS:-}" ] || return 0
   ctest --test-dir "$BITS_CMAKE_BUILD" ${JOBS:+-j$JOBS} --output-on-failure \
     --timeout "${BITS_TEST_TIMEOUT:-1500}" \
     ${BITS_TEST_RESULTS:+--output-junit "$BITS_TEST_RESULTS/junit.xml"}
 }
+
+# No tests by default, like BitsRecipe/PythonRecipe/BinaryRecipe: a CMake package
+# runs its upstream suite only if its recipe defines UnitTest() { RunCTest; }.
+function UnitTest() { true; }
 
 function MakeInstall() {
   cmake --install "$BITS_CMAKE_BUILD"
