@@ -84,7 +84,8 @@ Notes per include file:
   - `CMAKE_OPTIONS` is passed to the build tool by `Make`.
   - `SetBuildEnv` runs before everything else. To add to it, call the base first:
     `function SetBuildEnv() { _SetBuildEnvBase; export PKG_CONFIG_PATH=…; }`.
-  - `UnitTest` runs `ctest` when bits asks for tests.
+  - `UnitTest` does nothing; `RunCTest` runs the upstream `ctest` suite, so a recipe
+    that wants it defines `function UnitTest() { RunCTest; }`.
 - **`MesonRecipe`**: `MESON_BUILDDIR` (default `_build`) and `MESON_EXTRA_OPTIONS`
   (extra flags for `meson setup`). A `Configure` of your own should call
   `_meson_fixenv` first.
@@ -153,11 +154,13 @@ The comment block at the top of each file is its full description.
 
 ## Tests
 
-A recipe's `UnitTest` normally does nothing. When a build is started with
-`bits build --run-tests`, bits sets `BITS_RUN_TESTS` for every package it builds. `UnitTest`
-then runs with `BITS_TEST_RESULTS` pointing at a directory for its results; its output
-goes to `$WORK_DIR/TESTS/<package>/test.log`, and a failure is recorded, not fatal.
-`CMakeRecipe` runs `ctest` in that case and writes a JUnit file.
+A recipe's `UnitTest` does nothing unless the recipe defines its own. A recipe's own
+`UnitTest` runs in every build, and its failure fails the build. When a build is started
+with `bits build --run-tests`, bits sets `BITS_RUN_TESTS` for every package it builds (with
+`--test-packages`, for those named only). `UnitTest` then runs with `BITS_TEST_RESULTS`
+pointing at a directory for its results; its output goes to
+`$WORK_DIR/TESTS/<package>/test.log`, and a failure is recorded, not fatal. `RunCTest`
+(CMakeRecipe) then writes a JUnit file there.
 
 The tests also get the `ROOT_INCLUDE_PATH` entries that the dependencies' modulefiles add
 (`--root-inc`, or a recipe's own `prepend-path ROOT_INCLUDE_PATH $PKG_ROOT/<dir>`) and the
